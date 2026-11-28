@@ -653,8 +653,8 @@
                 "fire": 0,
                 "cold": 0,
                 "lightning": 0,
-                "acid": 100,
-                "poison": 100,
+                "acid": 1000,
+                "poison": 1000,
                 "exhaustion": 0,
                 "manaDrain": 0,
                 "bleeding": 0,
@@ -747,8 +747,8 @@
                 "fire": 0,
                 "cold": 0,
                 "lightning": 0,
-                "acid": 100,
-                "poison": 100,
+                "acid": 1000,
+                "poison": 1000,
                 "exhaustion": 0,
                 "manaDrain": 0,
                 "bleeding": 0,
@@ -842,14 +842,14 @@
                 "fire": 0,
                 "cold": 0,
                 "lightning": 0,
-                "acid": 100,
-                "poison": 100,
+                "acid": 1000,
+                "poison": 1000,
                 "exhaustion": 5,
                 "manaDrain": 5,
                 "bleeding": 5,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -939,16 +939,16 @@
                 "cutting": 5,
                 "crushing": 5,
                 "fire": 0,
-                "cold": 100,
+                "cold": 1000,
                 "lightning": 5,
                 "acid": 0,
                 "poison": 0,
                 "exhaustion": 5,
                 "manaDrain": 5,
                 "bleeding": 5,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -1037,7 +1037,7 @@
                 "stabbing": 5,
                 "cutting": 5,
                 "crushing": 5,
-                "fire": 100,
+                "fire": 1000,
                 "cold": 0,
                 "lightning": 5,
                 "acid": 0,
@@ -1045,9 +1045,9 @@
                 "exhaustion": 5,
                 "manaDrain": 5,
                 "bleeding": 5,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -1136,7 +1136,7 @@
                 "stabbing": 8,
                 "cutting": 8,
                 "crushing": 0,
-                "fire": 100,
+                "fire": 1000,
                 "cold": 0,
                 "lightning": 10,
                 "acid": 0,
@@ -1144,9 +1144,9 @@
                 "exhaustion": 5,
                 "manaDrain": 5,
                 "bleeding": 5,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -1314,17 +1314,17 @@
             "resistance": {
                 "stabbing": 0,
                 "cutting": 0,
-                "crushing": 100,
-                "fire": 100,
-                "cold": 100,
+                "crushing": 1000,
+                "fire": 1000,
+                "cold": 1000,
                 "lightning": 0,
-                "acid": 100,
-                "poison": 100,
-                "exhaustion": 100,
+                "acid": 1000,
+                "poison": 1000,
+                "exhaustion": 1000,
                 "manaDrain": 0,
-                "bleeding": 100,
-                "fear": 100,
-                "curse": 100,
+                "bleeding": 1000,
+                "fear": 1000,
+                "curse": 1000,
                 "madness": 0
             }
         },
@@ -1403,10 +1403,10 @@
                 "poison": 15,
                 "exhaustion": 10,
                 "manaDrain": 0,
-                "bleeding": 100,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "bleeding": 1000,
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -1493,14 +1493,14 @@
                 "fire": 10,
                 "cold": 10,
                 "lightning": 10,
-                "acid": 100,
-                "poison": 100,
+                "acid": 1000,
+                "poison": 1000,
                 "exhaustion": 10,
                 "manaDrain": 10,
                 "bleeding": 0,
-                "fear": 100,
+                "fear": 1000,
                 "curse": 0,
-                "madness": 100
+                "madness": 1000
             }
         },
         "slots": {
@@ -1593,14 +1593,14 @@
                 "fire": 0,
                 "cold": 10,
                 "lightning": 10,
-                "acid": 100,
+                "acid": 1000,
                 "poison": 0,
                 "exhaustion": 0,
                 "manaDrain": 0,
-                "bleeding": 100,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "bleeding": 1000,
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -1675,17 +1675,17 @@
                 "stabbing": 15,
                 "cutting": 15,
                 "crushing": 0,
-                "fire": 100,
+                "fire": 1000,
                 "cold": 0,
                 "lightning": 15,
                 "acid": 15,
                 "poison": 15,
                 "exhaustion": 0,
                 "manaDrain": 0,
-                "bleeding": 100,
-                "fear": 100,
+                "bleeding": 1000,
+                "fear": 1000,
                 "curse": 0,
-                "madness": 100
+                "madness": 1000
             }
         },
         "slots": {
@@ -1777,9 +1777,9 @@
                 "exhaustion": 15,
                 "manaDrain": 5,
                 "bleeding": 15,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -2038,8 +2038,8 @@
                 "fire": 0,
                 "cold": 0,
                 "lightning": 0,
-                "acid": 100,
-                "poison": 100,
+                "acid": 1000,
+                "poison": 1000,
                 "exhaustion": 0,
                 "manaDrain": 0,
                 "bleeding": 0,
@@ -2547,9 +2547,9 @@
                 "exhaustion": 0,
                 "manaDrain": 0,
                 "bleeding": 0,
-                "fear": 100,
+                "fear": 1000,
                 "curse": 0,
-                "madness": 100
+                "madness": 1000
             }
         },
         "slots": {
@@ -2630,7 +2630,7 @@
                 "exhaustion": 5,
                 "manaDrain": 0,
                 "bleeding": 5,
-                "fear": 100,
+                "fear": 1000,
                 "curse": 0,
                 "madness": 0
             }
@@ -2712,8 +2712,8 @@
             "resistance": {
                 "stabbing": 5,
                 "cutting": 5,
-                "crushing": 100,
-                "fire": 100,
+                "crushing": 1000,
+                "fire": 1000,
                 "cold": 5,
                 "lightning": 10,
                 "acid": 10,
@@ -2721,7 +2721,7 @@
                 "exhaustion": 10,
                 "manaDrain": 0,
                 "bleeding": 0,
-                "fear": 100,
+                "fear": 1000,
                 "curse": 0,
                 "madness": 0
             }
@@ -2797,16 +2797,16 @@
                 "cutting": 8,
                 "crushing": 8,
                 "fire": 3,
-                "cold": 100,
-                "lightning": 100,
+                "cold": 1000,
+                "lightning": 1000,
                 "acid": 10,
                 "poison": 0,
                 "exhaustion": 10,
                 "manaDrain": 0,
                 "bleeding": 0,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -2881,16 +2881,16 @@
                 "cutting": 6,
                 "crushing": 6,
                 "fire": 12,
-                "cold": 100,
+                "cold": 1000,
                 "lightning": 12,
-                "acid": 100,
-                "poison": 100,
-                "exhaustion": 100,
+                "acid": 1000,
+                "poison": 1000,
+                "exhaustion": 1000,
                 "manaDrain": 10,
-                "bleeding": 100,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "bleeding": 1000,
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {
@@ -2979,16 +2979,16 @@
                 "cutting": 4,
                 "crushing": 4,
                 "fire": 5,
-                "cold": 100,
+                "cold": 1000,
                 "lightning": 10,
-                "acid": 100,
-                "poison": 100,
-                "exhaustion": 100,
+                "acid": 1000,
+                "poison": 1000,
+                "exhaustion": 1000,
                 "manaDrain": 10,
-                "bleeding": 100,
-                "fear": 100,
-                "curse": 100,
-                "madness": 100
+                "bleeding": 1000,
+                "fear": 1000,
+                "curse": 1000,
+                "madness": 1000
             }
         },
         "slots": {

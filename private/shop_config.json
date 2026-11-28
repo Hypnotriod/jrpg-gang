@@ -154,6 +154,12 @@
             }
         },
         {
+            "code": "magic-crown-01",
+            "requirements": {
+                "level": 5
+            }
+        },
+        {
             "code": "rag-armor-01"
         },
         {
@@ -207,6 +213,12 @@
             "code": "sorcerer-cloak-03",
             "requirements": {
                 "level": 6
+            }
+        },
+        {
+            "code": "sorcerer-cloak-04",
+            "requirements": {
+                "level": 9
             }
         },
         {

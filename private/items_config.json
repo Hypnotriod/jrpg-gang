@@ -2694,6 +2694,49 @@
         },
         {
             "type": "armor",
+            "name": "Storm Crown",
+            "description": "An amethyst set in this storm-worn crown crackles with captive lightning.",
+            "code": "magic-crown-01",
+            "price": {
+                "coins": 2500,
+                "ruby": 10
+            },
+            "durability": 700,
+            "slot": "head",
+            "canBeSold": true,
+            "canBeThrownAway": true,
+            "slotsNumber": 1,
+            "upgradesNumber": 1,
+            "requirements": {
+                "intelligence": 16
+            },
+            "modification": [
+                {
+                    "baseAttributes": {
+                        "health": 10,
+                        "mana": 25
+                    },
+                    "resistance": {
+                        "fire": 6,
+                        "cold": 6,
+                        "lightning": 8,
+                        "acid": 6,
+                        "poison": 6,
+                        "bleeding": 4,
+                        "exhaustion": 10,
+                        "manaDrain": 10
+                    },
+                    "damage": {
+                        "lightning": 10,
+                        "fire": 7,
+                        "cold": 7,
+                        "acid": 5
+                    }
+                }
+            ]
+        },
+        {
+            "type": "armor",
             "name": "Mana Neck",
             "description": "A necklace strung with shards of sapphire, pulsing with arcane energy.",
             "code": "necklace-01",
@@ -2933,7 +2976,7 @@
         },
         {
             "type": "armor",
-            "name": "Master Cloak",
+            "name": "Master Robe",
             "description": "A garment of woven starlight and shadow, worn only by those who have mastered the eldritch arts.",
             "code": "sorcerer-cloak-03",
             "price": {
@@ -2968,15 +3011,66 @@
                         "bleeding": 3
                     },
                     "recovery": {
-                        "health": 10,
-                        "stamina": 10,
-                        "mana": 10
+                        "health": 7,
+                        "stamina": 7,
+                        "mana": 7
                     },
                     "damage": {
                         "lightning": 8,
                         "fire": 8,
                         "cold": 8,
                         "acid": 8
+                    }
+                }
+            ]
+        },
+        {
+            "type": "armor",
+            "name": "Arcane Robe",
+            "description": "Woven for an empire long swallowed by shadow, this arcane robe is threaded with runes that shimmer like cold stars.",
+            "code": "sorcerer-cloak-04",
+            "price": {
+                "coins": 6000,
+                "ruby": 20
+            },
+            "durability": 1000,
+            "slot": "body",
+            "canBeSold": true,
+            "canBeThrownAway": true,
+            "slotsNumber": 1,
+            "upgradesNumber": 1,
+            "requirements": {
+                "intelligence": 18
+            },
+            "modification": [
+                {
+                    "baseAttributes": {
+                        "health": 10,
+                        "mana": 40
+                    },
+                    "resistance": {
+                        "cutting": 7,
+                        "crushing": 7,
+                        "stabbing": 7,
+                        "fire": 8,
+                        "cold": 8,
+                        "lightning": 8,
+                        "acid": 8,
+                        "poison": 6,
+                        "exhaustion": 6,
+                        "manaDrain": 6,
+                        "bleeding": 6
+                    },
+                    "recovery": {
+                        "health": 12,
+                        "stamina": 12,
+                        "mana": 12
+                    },
+                    "damage": {
+                        "lightning": 14,
+                        "fire": 14,
+                        "cold": 14,
+                        "acid": 14
                     }
                 }
             ]
