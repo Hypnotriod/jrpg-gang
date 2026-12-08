@@ -2110,7 +2110,7 @@
                 "agility": 6,
                 "endurance": 10,
                 "intelligence": 0,
-                "initiative": 6,
+                "initiative": 5,
                 "luck": 3
             },
             "resistance": {
@@ -2211,7 +2211,7 @@
                 "agility": 12,
                 "endurance": 18,
                 "intelligence": 0,
-                "initiative": 7,
+                "initiative": 6,
                 "luck": 3
             },
             "resistance": {
@@ -2305,14 +2305,14 @@
                 "health": 100,
                 "stamina": 120,
                 "mana": 60,
-                "actionPoints": 10
+                "actionPoints": 9
             },
             "attributes": {
                 "strength": 3,
                 "physique": 4,
                 "agility": 10,
                 "endurance": 6,
-                "intelligence": 12,
+                "intelligence": 14,
                 "initiative": 8,
                 "luck": 8
             },
@@ -2418,12 +2418,12 @@
                 "actionPoints": 10
             },
             "attributes": {
-                "strength": 18,
-                "physique": 18,
-                "agility": 8,
+                "strength": 15,
+                "physique": 15,
+                "agility": 3,
                 "endurance": 30,
                 "intelligence": 0,
-                "initiative": 12,
+                "initiative": 7,
                 "luck": 3
             },
             "resistance": {
