@@ -11,7 +11,7 @@ import (
 	"jrpg-gang/controller/shop"
 	"jrpg-gang/controller/users"
 	"jrpg-gang/engine"
-	"jrpg-gang/persistance"
+	"jrpg-gang/persistence"
 
 	log "github.com/sirupsen/logrus"
 )
@@ -34,11 +34,11 @@ type GameController struct {
 	unitsConfig     *config.GameUnitsConfig
 	scenariosConfig *config.GameScenariosConfig
 	broadcaster     GameControllerBroadcaster
-	persistance     *persistance.Persistance
+	persistence     *persistence.Persistence
 	lobbyChat       *chat.Chat
 }
 
-func NewGameController(persistance *persistance.Persistance) *GameController {
+func NewGameController(persistence *persistence.Persistence) *GameController {
 	c := &GameController{}
 	c.users = users.NewUsers()
 	c.rooms = rooms.NewGameRooms()
@@ -52,7 +52,7 @@ func NewGameController(persistance *persistance.Persistance) *GameController {
 	c.scenariosConfig = config.NewGameScenariosConfig()
 	c.configurator = engine.NewUnitConfigurator()
 	c.broadcaster = c
-	c.persistance = persistance
+	c.persistence = persistence
 	c.lobbyChat = chat.NewChat(chat.ChatConfig{
 		MaxMessages:         CHAT_MAX_MESSAGES,
 		MaxMessageLength:    CHAT_MAX_MESSAGE_LENGTH,

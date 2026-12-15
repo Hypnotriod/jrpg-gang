@@ -1,8 +1,8 @@
-package persistance
+package persistence
 
 import (
 	"context"
-	"jrpg-gang/persistance/repository"
+	"jrpg-gang/persistence/repository"
 	"time"
 
 	log "github.com/sirupsen/logrus"

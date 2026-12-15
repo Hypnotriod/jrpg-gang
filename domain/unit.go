@@ -314,7 +314,7 @@ func (u *Unit) ClearWaitingOrder() {
 	u.State.WaitingOrder = 0
 }
 
-func (u *Unit) CalculateCritilalAttackChance(target *Unit) float32 {
+func (u *Unit) CalculateCriticalAttackChance(target *Unit) float32 {
 	chance := (u.TotalLuck() - u.State.Stress) - (target.TotalLuck() - target.State.Stress)
 	return min(max(chance, MINIMUM_CHANCE), MAXIMUM_CHANCE)
 }

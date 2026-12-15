@@ -24,10 +24,10 @@ func (m *UnitModification) MultiplyAll(factor float32) {
 	m.Recovery.MultiplyAll(factor)
 }
 
-func (m *UnitModification) EnchanceAll(value float32) {
-	m.BaseAttributes.EnchanceAll(value)
-	m.Attributes.EnchanceAll(value)
-	m.Resistance.EnchanceAll(value)
-	m.Damage.EnchanceAll(value)
-	m.Recovery.EnchanceAll(value)
+func (m *UnitModification) EnhanceAll(value float32) {
+	m.BaseAttributes.EnhanceAll(value)
+	m.Attributes.EnhanceAll(value)
+	m.Resistance.EnhanceAll(value)
+	m.Damage.EnhanceAll(value)
+	m.Recovery.EnhanceAll(value)
 }

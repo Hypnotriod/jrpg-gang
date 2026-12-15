@@ -55,14 +55,14 @@ type Request struct {
 	Data []byte      `json:"-"`
 }
 
-type ParsebleRequestData interface {
+type ParseableRequestData interface {
 	*Request | *GameActionRequestData | *CreateGameRoomRequestData | *KickFromGameRoomRequestData | *JoinRequestData |
 		*JoinGameRoomRequestData | *ShopActionRequestData | *ConfiguratorActionRequestData |
 		*GameNextPhaseRequestData | *ApplyForAJobRequestData | *SwitchUnitRequestData | *SetPlayerInfoRequestData |
 		*ChatMessageRequestData | *QuestsActionRequestData | *GameRoomHireMercenaryRequestData | *GameRoomDismissMercenaryRequestData
 }
 
-func parseRequestData[T ParsebleRequestData](data T, requestRaw []byte) T {
+func parseRequestData[T ParseableRequestData](data T, requestRaw []byte) T {
 	err := json.Unmarshal(requestRaw, data)
 	if err == nil {
 		return data

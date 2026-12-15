@@ -6,7 +6,7 @@ type Impact struct {
 	Deviation float32 `json:"deviation,omitzero"`
 }
 
-func (i *Impact) EnchanceChance(chance float32) {
+func (i *Impact) EnhanceChance(chance float32) {
 	if i.Chance == 0 && chance < 0 {
 		i.Chance = max(FULL_CHANCE+chance, MINIMUM_CHANCE)
 	} else if i.Chance != 0 {

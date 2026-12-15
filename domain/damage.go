@@ -83,7 +83,7 @@ func (d *Damage) HasEffect() bool {
 		d.Madness != 0
 }
 
-func (d *Damage) Enchance(attributes UnitAttributes, damage Damage) {
+func (d *Damage) Enhance(attributes UnitAttributes, damage Damage) {
 	d.Stabbing = util.AccumulateIfNotZeros(d.Stabbing, attributes.Strength)
 	d.Cutting = util.AccumulateIfNotZeros(d.Cutting, attributes.Strength)
 	d.Crushing = util.AccumulateIfNotZeros(d.Crushing, attributes.Strength)
@@ -131,7 +131,7 @@ func (d *Damage) MultiplyAll(factor float32) {
 	d.Madness = util.MultiplyWithRounding(d.Madness, factor)
 }
 
-func (d *Damage) EnchanceAll(value float32) {
+func (d *Damage) EnhanceAll(value float32) {
 	d.Stabbing = util.AccumulateIfNotZeros(d.Stabbing, value)
 	d.Cutting = util.AccumulateIfNotZeros(d.Cutting, value)
 	d.Crushing = util.AccumulateIfNotZeros(d.Crushing, value)

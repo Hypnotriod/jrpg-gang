@@ -23,43 +23,43 @@ func (u *Unit) NextLevelExp() uint {
 func (u *Unit) SkillUp(skill ActionProperty) *ActionResult {
 	result := NewActionResult()
 	switch skill {
-	case AtionPropertyStrength:
+	case ActionPropertyStrength:
 		if !u.tryToIncreaseAttribute(&u.Stats.Attributes.Strength) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyPhysique:
+	case ActionPropertyPhysique:
 		if !u.tryToIncreaseAttribute(&u.Stats.Attributes.Physique) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyAgility:
+	case ActionPropertyAgility:
 		if !u.tryToIncreaseAttribute(&u.Stats.Attributes.Agility) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyEndurance:
+	case ActionPropertyEndurance:
 		if !u.tryToIncreaseAttribute(&u.Stats.Attributes.Endurance) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyIntelligence:
+	case ActionPropertyIntelligence:
 		if !u.tryToIncreaseAttribute(&u.Stats.Attributes.Intelligence) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyInitiative:
+	case ActionPropertyInitiative:
 		if !u.tryToIncreaseAttribute(&u.Stats.Attributes.Initiative) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyLuck:
+	case ActionPropertyLuck:
 		if !u.tryToIncreaseAttribute(&u.Stats.Attributes.Luck) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyHealth:
+	case ActionPropertyHealth:
 		if !u.tryToIncreaseBaseAttribute(&u.Stats.BaseAttributes.Health) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyStamina:
+	case ActionPropertyStamina:
 		if !u.tryToIncreaseBaseAttribute(&u.Stats.BaseAttributes.Stamina) {
 			return result.WithResult(ResultNotEnoughResources)
 		}
-	case AtionPropertyMana:
+	case ActionPropertyMana:
 		if !u.tryToIncreaseBaseAttribute(&u.Stats.BaseAttributes.Mana) {
 			return result.WithResult(ResultNotEnoughResources)
 		}

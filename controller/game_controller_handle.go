@@ -4,7 +4,7 @@ import (
 	"jrpg-gang/auth"
 	"jrpg-gang/controller/users"
 	"jrpg-gang/engine"
-	"jrpg-gang/persistance/model"
+	"jrpg-gang/persistence/model"
 	"time"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
@@ -16,11 +16,11 @@ func (c *GameController) HandleUserAuthenticated(credentials auth.UserCredential
 	if ok {
 		c.Leave(user.Id)
 	}
-	userModel := c.persistance.GetOrCreateUser(credentials)
+	userModel := c.persistence.GetOrCreateUser(credentials)
 	if userModel == nil {
 		return status, user.Id
 	}
-	status.Token = c.persistance.AddUserToAuthCache(userModel)
+	status.Token = c.persistence.AddUserToAuthCache(userModel)
 	status.IsNewPlayer = len(userModel.Units) == 0
 	status.IsAuthenticated = true
 	return status, user.Id
@@ -38,7 +38,7 @@ func (c *GameController) HandleGuestUserAuthenticated(credentials auth.UserCrede
 		Picture:   credentials.Picture,
 		IsGuest:   true,
 	}
-	status.Token = c.persistance.AddUserToAuthCache(userModel)
+	status.Token = c.persistence.AddUserToAuthCache(userModel)
 	status.IsNewPlayer = true
 	status.IsAuthenticated = true
 	return status

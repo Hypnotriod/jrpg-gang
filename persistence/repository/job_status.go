@@ -2,7 +2,7 @@ package repository
 
 import (
 	"context"
-	"jrpg-gang/persistance/model"
+	"jrpg-gang/persistence/model"
 
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"

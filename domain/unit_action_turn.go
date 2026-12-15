@@ -23,7 +23,7 @@ func (u *Unit) FilterDamage() {
 	u.Damage = filteredDamage
 }
 
-func (u *Unit) ApplyRecoverylOnNextTurn() UnitRecovery {
+func (u *Unit) ApplyRecoveryOnNextTurn() UnitRecovery {
 	modification := u.TotalModification()
 	recovery := modification.Recovery
 	attributes := modification.Attributes

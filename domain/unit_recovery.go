@@ -23,8 +23,8 @@ func (r *UnitRecovery) MultiplyAll(factor float32) {
 	r.Stress = util.MultiplyWithRounding(r.Stress, factor)
 }
 
-func (r *UnitRecovery) EnchanceAll(value float32) {
-	r.Damage.EnchanceAll(value)
+func (r *UnitRecovery) EnhanceAll(value float32) {
+	r.Damage.EnhanceAll(value)
 	r.Health = util.AccumulateIfNotZeros(r.Health, value)
 	r.Stamina = util.AccumulateIfNotZeros(r.Stamina, value)
 	r.Mana = util.AccumulateIfNotZeros(r.Mana, value)

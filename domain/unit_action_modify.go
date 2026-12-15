@@ -8,7 +8,7 @@ func (u *Unit) Modify(target *Unit, modification []UnitModificationImpact) ([]Un
 			break
 		}
 		if imp.Deviation != 0 {
-			imp.EnchanceAll(u.PickDeviation(imp.Deviation))
+			imp.EnhanceAll(u.PickDeviation(imp.Deviation))
 		}
 		imp.Deviation = 0
 		imp.Chance = 0

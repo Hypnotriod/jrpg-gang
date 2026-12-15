@@ -17,7 +17,7 @@ func (w *Weapon) TotalDamage(pickDeviation func(deviation float32) float32) []Da
 	if len(extraDamage) == 0 {
 		return w.Damage
 	}
-	instantDamageEnchanced := false
+	instantDamageEnhanced := false
 	instantDamage := DamageImpact{}
 	temporalDamage := []DamageImpact{}
 	result := []DamageImpact{}
@@ -31,23 +31,23 @@ func (w *Weapon) TotalDamage(pickDeviation func(deviation float32) float32) []Da
 		}
 	}
 	if instantDamage.Deviation != 0 {
-		instantDamage.EnchanceAll(pickDeviation(instantDamage.Deviation))
+		instantDamage.EnhanceAll(pickDeviation(instantDamage.Deviation))
 		instantDamage.Deviation = 0
 	}
 	for _, imp := range w.Damage {
 		if imp.Duration == 0 {
 			if imp.Deviation != 0 {
-				imp.EnchanceAll(pickDeviation(imp.Deviation))
+				imp.EnhanceAll(pickDeviation(imp.Deviation))
 				imp.Deviation = 0
 			}
 			imp.Damage.Accumulate(instantDamage.Damage)
-			imp.EnchanceChance(instantDamage.Chance)
-			instantDamageEnchanced = true
+			imp.EnhanceChance(instantDamage.Chance)
+			instantDamageEnhanced = true
 		}
 		result = append(result, imp)
 	}
 	result = append(result, temporalDamage...)
-	if !instantDamageEnchanced && instantDamage.HasEffect() {
+	if !instantDamageEnhanced && instantDamage.HasEffect() {
 		return append([]DamageImpact{instantDamage}, result...)
 	}
 	return result

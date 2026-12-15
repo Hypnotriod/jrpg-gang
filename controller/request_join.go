@@ -4,7 +4,7 @@ import (
 	"jrpg-gang/auth"
 	"jrpg-gang/controller/users"
 	"jrpg-gang/engine"
-	"jrpg-gang/persistance/model"
+	"jrpg-gang/persistence/model"
 )
 
 type JoinRequestData struct {
@@ -19,7 +19,7 @@ func (c *GameController) handleJoinRequest(data *JoinRequestData, response *Resp
 	if data.SessionId != users.UserSessionIdEmpty {
 		return c.handleRejoinRequest(response, data)
 	}
-	userModel, ok := c.persistance.GetUserFromAuthCache(data.Token)
+	userModel, ok := c.persistence.GetUserFromAuthCache(data.Token)
 	if userModel == nil || !ok {
 		return engine.PlayerIdEmpty, response.WithStatus(ResponseStatusNotFound)
 	}
@@ -52,13 +52,13 @@ func (c *GameController) handleRejoinWithAuthTokenRequest(response *Response, da
 	userId := model.UserId(userModel.Id.Hex())
 	user := users.NewUser(nickname, userModel.Email, userModel.IsGuest, userId, class, unit)
 	c.users.AddUser(user)
-	if jobStatus := c.persistance.GetJobStatus(user.UserId); jobStatus != nil {
+	if jobStatus := c.persistence.GetJobStatus(user.UserId); jobStatus != nil {
 		if jobStatus.IsInProgress || jobStatus.IsComplete {
 			c.users.ChangeUserStatus(user.Id, users.UserStatusAtJob)
 		}
 		c.employment.SetStatus(user, *jobStatus)
 	}
-	c.persistance.RemoveUserFromAuthCache(data.Token)
+	c.persistence.RemoveUserFromAuthCache(data.Token)
 	c.broadcastServerStatus(c.users.GetIdsExcept(user.Id))
 	response.fillUserStatus(user)
 	return user.Id, response.WithStatus(ResponseStatusOk)

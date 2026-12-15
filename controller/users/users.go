@@ -3,7 +3,7 @@ package users
 import (
 	"jrpg-gang/domain"
 	"jrpg-gang/engine"
-	"jrpg-gang/persistance/model"
+	"jrpg-gang/persistence/model"
 	"jrpg-gang/util"
 	"maps"
 	"slices"

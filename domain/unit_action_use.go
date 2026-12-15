@@ -49,7 +49,7 @@ func (u *Unit) useWeaponOnTarget(action *ActionResult, target *Unit, weapon *Wea
 			weapon.IncreaseWearout()
 			action.WearoutIncreased = true
 		}
-		damage = ammunition.EnchanceDamageImpact(damage, u.PickDeviation)
+		damage = ammunition.EnhanceDamageImpact(damage, u.PickDeviation)
 	}
 	target, instDmg, tmpImp := u.Attack(target, damage)
 	if !action.UseCostReduced {
@@ -83,9 +83,9 @@ func (u *Unit) useMagicOnTarget(action *ActionResult, target *Unit, magic *Magic
 		action.TemporalDamage[target.Uid] = append(action.TemporalDamage[target.Uid], tmpImp...)
 	}
 	if len(magic.Modification) != 0 {
-		instRec, tmpEnch := u.Modify(target, magic.Modification)
+		instRec, tmpEnh := u.Modify(target, magic.Modification)
 		action.InstantRecovery[target.Uid] = append(action.InstantRecovery[target.Uid], instRec...)
-		action.TemporalModification[target.Uid] = append(action.TemporalModification[target.Uid], tmpEnch...)
+		action.TemporalModification[target.Uid] = append(action.TemporalModification[target.Uid], tmpEnh...)
 	}
 	return action.WithResult(ResultAccomplished)
 }
@@ -111,9 +111,9 @@ func (u *Unit) useDisposableOnTarget(action *ActionResult, target *Unit, disposa
 		action.TemporalDamage[target.Uid] = append(action.TemporalDamage[target.Uid], tmpImp...)
 	}
 	if len(disposable.Modification) != 0 {
-		instRec, tmpEnch := u.Modify(target, disposable.Modification)
+		instRec, tmpEnh := u.Modify(target, disposable.Modification)
 		action.InstantRecovery[target.Uid] = append(action.InstantRecovery[target.Uid], instRec...)
-		action.TemporalModification[target.Uid] = append(action.TemporalModification[target.Uid], tmpEnch...)
+		action.TemporalModification[target.Uid] = append(action.TemporalModification[target.Uid], tmpEnh...)
 	}
 	return action.WithResult(ResultAccomplished)
 }

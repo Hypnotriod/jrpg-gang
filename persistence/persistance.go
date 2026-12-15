@@ -1,10 +1,10 @@
-package persistance
+package persistence
 
 import (
 	"context"
 	"jrpg-gang/auth"
 	"jrpg-gang/domain"
-	"jrpg-gang/persistance/model"
+	"jrpg-gang/persistence/model"
 	"jrpg-gang/util"
 	"sync"
 	"time"
@@ -12,27 +12,27 @@ import (
 	"github.com/jellydator/ttlcache/v3"
 )
 
-type PersistanceConfig struct {
+type PersistenceConfig struct {
 	MongoDBConfig              MongoDBConfig `json:"mongoDBConfig"`
-	PersistanceCacheTimeoutMin int64
+	PersistenceCacheTimeoutMin int64
 }
 
-type Persistance struct {
+type Persistence struct {
 	mu                   sync.RWMutex
 	rndGen               *util.RndGen
-	config               PersistanceConfig
+	config               PersistenceConfig
 	db                   *MongoDB
 	userEmailToAuthToken map[model.UserEmail]auth.AuthenticationToken
 	usersAuthCache       *ttlcache.Cache[auth.AuthenticationToken, *model.UserModel]
 }
 
-func NewPersistance(config PersistanceConfig) *Persistance {
-	p := &Persistance{}
+func NewPersistence(config PersistenceConfig) *Persistence {
+	p := &Persistence{}
 	p.config = config
 	p.rndGen = util.NewRndGen()
 	p.userEmailToAuthToken = map[model.UserEmail]auth.AuthenticationToken{}
 	p.usersAuthCache = ttlcache.New(
-		ttlcache.WithTTL[auth.AuthenticationToken, *model.UserModel](time.Duration(config.PersistanceCacheTimeoutMin) * time.Minute),
+		ttlcache.WithTTL[auth.AuthenticationToken, *model.UserModel](time.Duration(config.PersistenceCacheTimeoutMin) * time.Minute),
 	)
 	p.usersAuthCache.OnEviction(p.onUserAuthCacheEviction)
 	go p.usersAuthCache.Start()
@@ -40,7 +40,7 @@ func NewPersistance(config PersistanceConfig) *Persistance {
 	return p
 }
 
-func (p *Persistance) AddUserToAuthCache(userModel *model.UserModel) auth.AuthenticationToken {
+func (p *Persistence) AddUserToAuthCache(userModel *model.UserModel) auth.AuthenticationToken {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if oldToken, ok := p.userEmailToAuthToken[userModel.Email]; ok {
@@ -52,7 +52,7 @@ func (p *Persistance) AddUserToAuthCache(userModel *model.UserModel) auth.Authen
 	return token
 }
 
-func (p *Persistance) GetUserFromAuthCache(token auth.AuthenticationToken) (*model.UserModel, bool) {
+func (p *Persistence) GetUserFromAuthCache(token auth.AuthenticationToken) (*model.UserModel, bool) {
 	p.mu.RLock()
 	defer p.mu.RUnlock()
 	item := p.usersAuthCache.Get(token)
@@ -62,7 +62,7 @@ func (p *Persistance) GetUserFromAuthCache(token auth.AuthenticationToken) (*mod
 	return item.Value(), true
 }
 
-func (p *Persistance) SetUserInfoToAuthCache(token auth.AuthenticationToken, nickname string, class domain.UnitClass, unit *domain.Unit) bool {
+func (p *Persistence) SetUserInfoToAuthCache(token auth.AuthenticationToken, nickname string, class domain.UnitClass, unit *domain.Unit) bool {
 	p.mu.RLock()
 	defer p.mu.RUnlock()
 	item := p.usersAuthCache.Get(token)
@@ -79,7 +79,7 @@ func (p *Persistance) SetUserInfoToAuthCache(token auth.AuthenticationToken, nic
 	return true
 }
 
-func (p *Persistance) RemoveUserFromAuthCache(token auth.AuthenticationToken) {
+func (p *Persistence) RemoveUserFromAuthCache(token auth.AuthenticationToken) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	item := p.usersAuthCache.Get(token)
@@ -90,8 +90,8 @@ func (p *Persistance) RemoveUserFromAuthCache(token auth.AuthenticationToken) {
 	}
 }
 
-func (p *Persistance) onUserAuthCacheEviction(ctx context.Context, reson ttlcache.EvictionReason, item *ttlcache.Item[auth.AuthenticationToken, *model.UserModel]) {
-	if reson != ttlcache.EvictionReasonDeleted {
+func (p *Persistence) onUserAuthCacheEviction(ctx context.Context, reason ttlcache.EvictionReason, item *ttlcache.Item[auth.AuthenticationToken, *model.UserModel]) {
+	if reason != ttlcache.EvictionReasonDeleted {
 		p.mu.Lock()
 		defer p.mu.Unlock()
 		email := item.Value().Email
@@ -99,14 +99,14 @@ func (p *Persistance) onUserAuthCacheEviction(ctx context.Context, reson ttlcach
 	}
 }
 
-func (p *Persistance) HasUserWithNickname(nickname string) bool {
+func (p *Persistence) HasUserWithNickname(nickname string) bool {
 	ctx, cancel := p.db.requestContext()
 	defer cancel()
 	user, ok := p.db.UsersRepository.FindByNickname(ctx, nickname)
 	return user != nil && ok
 }
 
-func (p *Persistance) GetUserByEmail(email model.UserEmail) *model.UserModel {
+func (p *Persistence) GetUserByEmail(email model.UserEmail) *model.UserModel {
 	ctx, cancel := p.db.requestContext()
 	defer cancel()
 	user, ok := p.db.UsersRepository.FindByEmail(ctx, email)
@@ -116,7 +116,7 @@ func (p *Persistance) GetUserByEmail(email model.UserEmail) *model.UserModel {
 	return user
 }
 
-func (p *Persistance) GetOrCreateUser(credentials auth.UserCredentials) *model.UserModel {
+func (p *Persistence) GetOrCreateUser(credentials auth.UserCredentials) *model.UserModel {
 	ctx, cancel := p.db.requestContext()
 	defer cancel()
 	user, ok := p.db.UsersRepository.FindByEmail(ctx, model.UserEmail(credentials.Email))
@@ -142,28 +142,28 @@ func (p *Persistance) GetOrCreateUser(credentials auth.UserCredentials) *model.U
 	return user
 }
 
-func (p *Persistance) UpdateUser(user *model.UserModel) bool {
+func (p *Persistence) UpdateUser(user *model.UserModel) bool {
 	ctx, cancel := p.db.requestContext()
 	defer cancel()
 	updated, ok := p.db.UsersRepository.UpdateOneWithUnit(ctx, user)
 	return updated != 0 && ok
 }
 
-func (p *Persistance) UpdateJobStatus(jobStatus *model.JobStatusModel) bool {
+func (p *Persistence) UpdateJobStatus(jobStatus *model.JobStatusModel) bool {
 	ctx, cancel := p.db.requestContext()
 	defer cancel()
 	matchedCount, ok := p.db.JobStatusRepository.UpdateOrInsertOne(ctx, jobStatus)
 	return matchedCount != 0 && ok
 }
 
-func (p *Persistance) GetJobStatus(userId model.UserId) *model.JobStatusModel {
+func (p *Persistence) GetJobStatus(userId model.UserId) *model.JobStatusModel {
 	ctx, cancel := p.db.requestContext()
 	defer cancel()
 	jobStatus, _ := p.db.JobStatusRepository.FindByUserId(ctx, userId)
 	return jobStatus
 }
 
-func (p *Persistance) DeleteUserByEmail(email model.UserEmail) bool {
+func (p *Persistence) DeleteUserByEmail(email model.UserEmail) bool {
 	ctx, cancel := p.db.requestContext()
 	defer cancel()
 	userModel, ok := p.db.UsersRepository.FindByEmail(ctx, model.UserEmail(email))

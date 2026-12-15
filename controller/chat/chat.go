@@ -11,7 +11,7 @@ import (
 var (
 	ErrMessageIsTooLong    error = errors.New("chat message is too long")
 	ErrParticipantNotFound error = errors.New("chat participant not found")
-	ErrMessagerateLimit    error = errors.New("chat message rate limit reached")
+	ErrMessageRateLimit    error = errors.New("chat message rate limit reached")
 )
 
 type BroadcastChatMessageFunc func(playerIds []engine.PlayerId, message *ChatMessage)
@@ -110,7 +110,7 @@ func (c *Chat) SendMessage(from engine.PlayerId, message string) (*ChatMessage, 
 	}
 	if !c.manageMessageRate(sender) {
 		c.mu.Unlock()
-		return nil, ErrMessagerateLimit
+		return nil, ErrMessageRateLimit
 	}
 	msg := &ChatMessage{
 		From:      from,

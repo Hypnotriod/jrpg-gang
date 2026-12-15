@@ -95,7 +95,7 @@ func (e *GameEngine) executeUseAction(action domain.Action, playerId PlayerId) *
 	e.onUseItemOnTarget(unit.Uid, result)
 	unit.Inventory.UpdateItemsState()
 	if unit != target {
-		target.Inventory.UpdateEquipmentByWeareout()
+		target.Inventory.UpdateEquipmentByWearout()
 	}
 	e.onUnitCompleteAction(unit, result)
 	return result
@@ -132,7 +132,7 @@ func (e *GameEngine) manageItemSpread(result *domain.ActionResult, unit *GameUni
 			break
 		}
 		e.onUseItemOnTarget(t.Uid, result)
-		target.Inventory.UpdateEquipmentByWeareout()
+		target.Inventory.UpdateEquipmentByWearout()
 	}
 	return result
 }

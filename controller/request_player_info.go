@@ -4,7 +4,7 @@ import (
 	"jrpg-gang/auth"
 	"jrpg-gang/controller/users"
 	"jrpg-gang/domain"
-	"jrpg-gang/persistance/model"
+	"jrpg-gang/persistence/model"
 	"regexp"
 )
 
@@ -20,7 +20,7 @@ func (c *GameController) handleSetPlayerInfoRequest(request *Request, response *
 	if data == nil {
 		return response.WithStatus(ResponseStatusMalformed)
 	}
-	userModel, ok := c.persistance.GetUserFromAuthCache(data.Token)
+	userModel, ok := c.persistence.GetUserFromAuthCache(data.Token)
 	if userModel == nil || !ok {
 		return response.WithStatus(ResponseStatusNotFound)
 	}
@@ -37,7 +37,7 @@ func (c *GameController) handleSetPlayerInfoRequest(request *Request, response *
 		if matched, _ := regexp.MatchString(GUEST_USER_NICKNAME_REGEX, nickname); matched {
 			return response.WithStatus(ResponseStatusNotAllowed)
 		}
-		if ok := c.persistance.HasUserWithNickname(nickname); ok {
+		if ok := c.persistence.HasUserWithNickname(nickname); ok {
 			return response.WithStatus(ResponseStatusAlreadyExists)
 		}
 	}
@@ -46,7 +46,7 @@ func (c *GameController) handleSetPlayerInfoRequest(request *Request, response *
 		return response.WithStatus(ResponseStatusNotAllowed)
 	}
 	unit.Customization = &data.UnitCustomization
-	if !c.persistance.SetUserInfoToAuthCache(data.Token, nickname, data.Class, &unit.Unit) {
+	if !c.persistence.SetUserInfoToAuthCache(data.Token, nickname, data.Class, &unit.Unit) {
 		return response.WithStatus(ResponseStatusNotFound)
 	}
 	userId := model.UserId(userModel.Id.Hex())

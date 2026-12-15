@@ -168,7 +168,7 @@ func (e *GameEngine) aiAttackWithWeapon(event *GameEvent, unit *GameUnit, target
 	result = e.manageItemSpread(result, unit, target, weaponUid)
 	e.onUseItemOnTarget(unit.Uid, result)
 	unit.Inventory.UpdateItemsState()
-	target.Inventory.UpdateEquipmentByWeareout()
+	target.Inventory.UpdateEquipmentByWearout()
 	e.onUnitCompleteAction(unit, result)
 	unitAction := NewGameUnitActionResult()
 	unitAction.Action = domain.Action{

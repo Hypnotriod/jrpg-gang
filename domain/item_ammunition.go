@@ -14,8 +14,8 @@ type Ammunition struct {
 	Damage   []DamageImpact `json:"damage,omitempty"`
 }
 
-func (a *Ammunition) EnchanceDamageImpact(damage []DamageImpact, pickDeviation func(deviation float32) float32) []DamageImpact {
-	instantDamageEnchanced := false
+func (a *Ammunition) EnhanceDamageImpact(damage []DamageImpact, pickDeviation func(deviation float32) float32) []DamageImpact {
+	instantDamageEnhanced := false
 	instantDamage := DamageImpact{}
 	temporalDamage := []DamageImpact{}
 	result := []DamageImpact{}
@@ -29,23 +29,23 @@ func (a *Ammunition) EnchanceDamageImpact(damage []DamageImpact, pickDeviation f
 		}
 	}
 	if instantDamage.Deviation != 0 {
-		instantDamage.EnchanceAll(pickDeviation(instantDamage.Deviation))
+		instantDamage.EnhanceAll(pickDeviation(instantDamage.Deviation))
 		instantDamage.Deviation = 0
 	}
 	for _, imp := range damage {
 		if imp.Duration == 0 {
 			if imp.Deviation != 0 {
-				imp.EnchanceAll(pickDeviation(imp.Deviation))
+				imp.EnhanceAll(pickDeviation(imp.Deviation))
 				imp.Deviation = 0
 			}
 			imp.Damage.Accumulate(instantDamage.Damage)
-			imp.EnchanceChance(instantDamage.Chance)
-			instantDamageEnchanced = true
+			imp.EnhanceChance(instantDamage.Chance)
+			instantDamageEnhanced = true
 		}
 		result = append(result, imp)
 	}
 	result = append(result, temporalDamage...)
-	if !instantDamageEnchanced && instantDamage.HasEffect() {
+	if !instantDamageEnhanced && instantDamage.HasEffect() {
 		return append([]DamageImpact{instantDamage}, result...)
 	}
 	return result

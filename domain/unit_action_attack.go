@@ -23,14 +23,14 @@ func (u *Unit) Attack(target *Unit, damage []DamageImpact) (*Unit, []Damage, []D
 		if n == 0 && (wasStunned ||
 			imp.Damage.IsCriticalMiss ||
 			target.State.Stamina <= 0 ||
-			u.CheckRandomChance(u.CalculateCritilalAttackChance(target))) {
+			u.CheckRandomChance(u.CalculateCriticalAttackChance(target))) {
 			imp.Damage.IsCritical = true
 		}
 		if imp.Deviation != 0 {
-			imp.EnchanceAll(u.PickDeviation(imp.Deviation))
+			imp.EnhanceAll(u.PickDeviation(imp.Deviation))
 		}
 		imp.Deviation = 0
-		imp.Enchance(totalModification.Attributes, totalModification.Damage)
+		imp.Enhance(totalModification.Attributes, totalModification.Damage)
 		imp.Normalize()
 		if imp.Damage.IsCritical {
 			imp.Damage.MultiplyAll(CRITICAL_DAMAGE_FACTOR)

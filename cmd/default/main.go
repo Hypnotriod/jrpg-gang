@@ -4,7 +4,7 @@ import (
 	"flag"
 	"jrpg-gang/auth"
 	"jrpg-gang/controller"
-	"jrpg-gang/persistance"
+	"jrpg-gang/persistence"
 	"jrpg-gang/session"
 	"jrpg-gang/util"
 	"os"
@@ -12,7 +12,7 @@ import (
 	log "github.com/sirupsen/logrus"
 )
 
-func configs() (authConfig auth.AuthenticatorConfig, hubConfig session.HubConfig, persistanceConfig persistance.PersistanceConfig) {
+func configs() (authConfig auth.AuthenticatorConfig, hubConfig session.HubConfig, persistenceConfig persistence.PersistenceConfig) {
 	googleClientId := os.Getenv("GOOGLE_CLIENT_ID")
 	googleClientSecret := os.Getenv("GOOGLE_CLIENT_SECRET")
 	if len(googleClientId) == 0 || len(googleClientSecret) == 0 {
@@ -37,7 +37,7 @@ func configs() (authConfig auth.AuthenticatorConfig, hubConfig session.HubConfig
 	readDeadlineSec := flag.Int64("readDeadlineSec", 35, "client read deadline timeout in seconds (including pong messages)")
 	writeDeadlineSec := flag.Int64("writeDeadlineSec", 2, "client write deadline timeout in seconds")
 
-	persistanceCacheTimeoutMin := flag.Int64("persistanceCacheTimeoutMin", 30, "Persistance cache timeout in minutes")
+	persistenceCacheTimeoutMin := flag.Int64("persistenceCacheTimeoutMin", 30, "Persistence cache timeout in minutes")
 	mongodbUri := util.GetEnv("MONGODB_URI", "mongodb://localhost:27017")
 	requestTimeoutSec := flag.Int64("dbRequestTimeoutSec", 10, "Database request timeout seconds")
 
@@ -68,9 +68,9 @@ func configs() (authConfig auth.AuthenticatorConfig, hubConfig session.HubConfig
 		WriteDeadlineSec:      *writeDeadlineSec,
 	}
 
-	persistanceConfig = persistance.PersistanceConfig{
-		PersistanceCacheTimeoutMin: *persistanceCacheTimeoutMin,
-		MongoDBConfig: persistance.MongoDBConfig{
+	persistenceConfig = persistence.PersistenceConfig{
+		PersistenceCacheTimeoutMin: *persistenceCacheTimeoutMin,
+		MongoDBConfig: persistence.MongoDBConfig{
 			Uri:               mongodbUri,
 			RequestTimeoutSec: *requestTimeoutSec,
 		},
@@ -80,9 +80,9 @@ func configs() (authConfig auth.AuthenticatorConfig, hubConfig session.HubConfig
 }
 
 func main() {
-	authConfig, hubConfig, persistanceConfig := configs()
-	persistance := persistance.NewPersistance(persistanceConfig)
-	controller := controller.NewGameController(persistance)
+	authConfig, hubConfig, persistenceConfig := configs()
+	persistence := persistence.NewPersistence(persistenceConfig)
+	controller := controller.NewGameController(persistence)
 	auth := auth.NewAuthenticator(authConfig)
 	hub := session.NewHub(hubConfig, controller, auth)
 	hub.Start()

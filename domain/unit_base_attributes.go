@@ -46,7 +46,7 @@ func (a *UnitBaseAttributes) MultiplyAll(factor float32) {
 	a.ActionPoints = util.MultiplyWithRounding(a.ActionPoints, factor)
 }
 
-func (a *UnitBaseAttributes) EnchanceAll(value float32) {
+func (a *UnitBaseAttributes) EnhanceAll(value float32) {
 	a.Health = util.AccumulateIfNotZeros(a.Health, value)
 	a.Mana = util.AccumulateIfNotZeros(a.Mana, value)
 	a.Stamina = util.AccumulateIfNotZeros(a.Stamina, value)

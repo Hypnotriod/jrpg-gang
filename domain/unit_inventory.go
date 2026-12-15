@@ -45,7 +45,7 @@ func (i *UnitInventory) IncreaseArmorWearout(equipped bool) {
 	}
 }
 
-func (i *UnitInventory) UpdateEquipmentByWeareout() {
+func (i *UnitInventory) UpdateEquipmentByWearout() {
 	for n := range i.Weapon {
 		item := &i.Weapon[n].Equipment
 		if item.Equipped && item.IsBroken() {
@@ -325,7 +325,7 @@ func (i *UnitInventory) GetItemSpread(uid uint) []Position {
 }
 
 func (i *UnitInventory) UpdateItemsState() {
-	i.UpdateEquipmentByWeareout()
+	i.UpdateEquipmentByWearout()
 	i.FilterAmmunition()
 	i.FilterDisposable()
 	i.FilterProvision()
@@ -600,7 +600,7 @@ func (i *UnitInventory) FindEquippedAmmunition() *Ammunition {
 	return nil
 }
 
-func (i *UnitInventory) EqipAmmunition(uid uint) {
+func (i *UnitInventory) EquipAmmunition(uid uint) {
 	for n := range i.Ammunition {
 		i.Ammunition[n].Equipped = i.Ammunition[n].Uid == uid
 	}

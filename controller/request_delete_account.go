@@ -11,7 +11,7 @@ func (c *GameController) handleDeleteAccountRequest(playerId engine.PlayerId, re
 	if !ok {
 		return response.WithStatus(ResponseStatusNotFound)
 	}
-	if result := c.persistance.DeleteUserByEmail(user.Email); !result {
+	if result := c.persistence.DeleteUserByEmail(user.Email); !result {
 		return response.WithStatus(ResponseStatusError)
 	}
 	log.Info("The user account has been deleted: ", user.Id)

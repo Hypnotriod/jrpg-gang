@@ -20,7 +20,7 @@ func (c *GameController) handleGameChatMessageRequest(playerId engine.PlayerId, 
 	}
 	msg, err := wrapper.SendChatMessage(playerId, data.Message)
 	if err != nil {
-		if err == chat.ErrMessagerateLimit {
+		if err == chat.ErrMessageRateLimit {
 			return response.WithStatus(ResponseStatusNotAllowed)
 		}
 		return response.WithStatus(ResponseStatusMalformed)

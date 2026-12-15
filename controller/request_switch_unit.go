@@ -27,7 +27,7 @@ func (c *GameController) handleSwitchUnitRequest(playerId engine.PlayerId, reque
 			unit = c.unitsConfig.GetByClass(domain.UnitClass(data.Class))
 		}
 	} else {
-		userModel := c.persistance.GetUserByEmail(user.Email)
+		userModel := c.persistence.GetUserByEmail(user.Email)
 		if userModel == nil {
 			return response.WithStatus(ResponseStatusNotFound)
 		}

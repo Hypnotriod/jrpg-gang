@@ -3,7 +3,7 @@ package controller
 import (
 	"jrpg-gang/controller/users"
 	"jrpg-gang/engine"
-	"jrpg-gang/persistance/model"
+	"jrpg-gang/persistence/model"
 	"maps"
 	"time"
 )
@@ -19,7 +19,7 @@ func (c *GameController) persistUser(user *users.User) bool {
 		Class:    user.Class,
 		Unit:     &unit.Unit,
 	}
-	return c.persistance.UpdateUser(userModel)
+	return c.persistence.UpdateUser(userModel)
 }
 
 func (c *GameController) persistJobStatus(user *users.User, jobStatus engine.PlayerJobStatus) bool {
@@ -35,5 +35,5 @@ func (c *GameController) persistJobStatus(user *users.User, jobStatus engine.Pla
 	}
 	jobStatusModel.Countdown = map[engine.PlayerJobCode]time.Time{}
 	maps.Copy(jobStatusModel.Countdown, jobStatus.Countdown)
-	return c.persistance.UpdateJobStatus(jobStatusModel)
+	return c.persistence.UpdateJobStatus(jobStatusModel)
 }

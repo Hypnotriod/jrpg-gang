@@ -126,7 +126,7 @@ func (e *GameEngine) switchToNextUnit() {
 func (e *GameEngine) endRound(event *GameEvent) {
 	result := NewEndRoundResult()
 	for _, unit := range e.battlefield().Units {
-		recovery := unit.ApplyRecoverylOnNextTurn()
+		recovery := unit.ApplyRecoveryOnNextTurn()
 		if recovery.HasEffect() {
 			result.Recovery[unit.Uid] = recovery
 		}

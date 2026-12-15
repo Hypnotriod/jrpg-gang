@@ -1,47 +1,47 @@
 package domain
 
-type AtionType string
+type ActionType string
 
 const (
-	ActionUse           AtionType = "use"
-	ActionEquip         AtionType = "equip"
-	ActionUnequip       AtionType = "unequip"
-	ActionPlace         AtionType = "place"
-	ActionMove          AtionType = "move"
-	ActionBuy           AtionType = "buy"
-	ActionSell          AtionType = "sell"
-	ActionActivate      AtionType = "activate"
-	ActionDeactivate    AtionType = "deactivate"
-	ActionComplete      AtionType = "complete"
-	ActionRepair        AtionType = "repair"
-	ActionRepairAll     AtionType = "repairAll"
-	ActionUpgrade       AtionType = "upgrade"
-	ActionBuyAndUpgrade AtionType = "buyAndUpgrade"
-	ActionThrowAway     AtionType = "throwAway"
-	ActionSkip          AtionType = "skip"
-	ActionWait          AtionType = "wait"
-	ActionLevelUp       AtionType = "levelUp"
-	ActionSkillUp       AtionType = "skillUp"
-	ActionCustomize     AtionType = "customize"
+	ActionUse           ActionType = "use"
+	ActionEquip         ActionType = "equip"
+	ActionUnequip       ActionType = "unequip"
+	ActionPlace         ActionType = "place"
+	ActionMove          ActionType = "move"
+	ActionBuy           ActionType = "buy"
+	ActionSell          ActionType = "sell"
+	ActionActivate      ActionType = "activate"
+	ActionDeactivate    ActionType = "deactivate"
+	ActionComplete      ActionType = "complete"
+	ActionRepair        ActionType = "repair"
+	ActionRepairAll     ActionType = "repairAll"
+	ActionUpgrade       ActionType = "upgrade"
+	ActionBuyAndUpgrade ActionType = "buyAndUpgrade"
+	ActionThrowAway     ActionType = "throwAway"
+	ActionSkip          ActionType = "skip"
+	ActionWait          ActionType = "wait"
+	ActionLevelUp       ActionType = "levelUp"
+	ActionSkillUp       ActionType = "skillUp"
+	ActionCustomize     ActionType = "customize"
 )
 
 type ActionProperty string
 
 const (
-	AtionPropertyStrength     ActionProperty = "strength"
-	AtionPropertyPhysique     ActionProperty = "physique"
-	AtionPropertyAgility      ActionProperty = "agility"
-	AtionPropertyEndurance    ActionProperty = "endurance"
-	AtionPropertyIntelligence ActionProperty = "intelligence"
-	AtionPropertyInitiative   ActionProperty = "initiative"
-	AtionPropertyLuck         ActionProperty = "luck"
-	AtionPropertyHealth       ActionProperty = "health"
-	AtionPropertyStamina      ActionProperty = "stamina"
-	AtionPropertyMana         ActionProperty = "mana"
+	ActionPropertyStrength     ActionProperty = "strength"
+	ActionPropertyPhysique     ActionProperty = "physique"
+	ActionPropertyAgility      ActionProperty = "agility"
+	ActionPropertyEndurance    ActionProperty = "endurance"
+	ActionPropertyIntelligence ActionProperty = "intelligence"
+	ActionPropertyInitiative   ActionProperty = "initiative"
+	ActionPropertyLuck         ActionProperty = "luck"
+	ActionPropertyHealth       ActionProperty = "health"
+	ActionPropertyStamina      ActionProperty = "stamina"
+	ActionPropertyMana         ActionProperty = "mana"
 )
 
 type Action struct {
-	Action        AtionType          `json:"action"`
+	Action        ActionType         `json:"action"`
 	Uid           uint               `json:"uid,omitzero"`
 	TargetUid     uint               `json:"targetUid,omitzero"`
 	ItemUid       uint               `json:"itemUid,omitzero"`

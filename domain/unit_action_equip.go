@@ -3,7 +3,7 @@ package domain
 func (u *Unit) Equip(uid uint) *ActionResult {
 	result := NewActionResult()
 	if u.Inventory.FindAmmunition(uid) != nil {
-		u.Inventory.EqipAmmunition(uid)
+		u.Inventory.EquipAmmunition(uid)
 		return result.WithResult(ResultAccomplished)
 	}
 	equipment := u.Inventory.FindEquipment(uid)
