@@ -6,7 +6,7 @@ RUN go build -ldflags "-s -w" -o main cmd/default/main.go
 FROM alpine
 WORKDIR /app
 COPY --from=builder /app/main .
-COPY --from=builder /app/private ./private
+COPY --from=builder /app/configuration ./configuration
 
 EXPOSE 8080
 ENV PORT=8080

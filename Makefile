@@ -37,7 +37,7 @@ gcloud-regions:
 	gcloud compute regions list
 
 item:
-	cd ./private/ && node ../tools/make-item-or-unit.mjs
+	cd ./configuration/ && node ../tools/make-item-or-unit.mjs
 
 certificate:
 	openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout key.pem -out cert.pem
